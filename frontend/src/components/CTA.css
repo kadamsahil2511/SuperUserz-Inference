@@ -1,0 +1,109 @@
+.cta {
+    padding: var(--space-4xl) var(--space-lg);
+    position: relative;
+    z-index: 2;
+    border-top: 1px solid var(--border-subtle);
+    background: linear-gradient(180deg, transparent 0%, var(--bg-secondary) 100%);
+}
+
+.cta-container {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3xl);
+}
+
+.cta-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-lg);
+    text-align: center;
+}
+
+/* Tagline */
+.cta-tagline {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.tagline-bracket {
+    color: var(--accent-green);
+    font-weight: 400;
+}
+
+/* Description */
+.cta-description {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    max-width: 450px;
+    line-height: 1.7;
+}
+
+/* Button */
+.cta-button {
+    margin-top: var(--space-md);
+    padding: var(--space-md) var(--space-3xl);
+    font-size: 1rem;
+}
+
+/* Metrics Grid */
+.cta-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-xl);
+    width: 100%;
+    max-width: 600px;
+    padding-top: var(--space-2xl);
+    border-top: 1px solid var(--border-subtle);
+}
+
+.metric {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xs);
+}
+
+.metric-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.metric-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .cta {
+        padding: var(--space-3xl) var(--space-md);
+    }
+
+    .cta-tagline {
+        font-size: 1.25rem;
+    }
+
+    .cta-metrics {
+        gap: var(--space-md);
+    }
+
+    .metric-value {
+        font-size: 1.25rem;
+    }
+
+    .metric-label {
+        font-size: 0.625rem;
+    }
+}

@@ -1,0 +1,247 @@
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-4xl) var(--space-lg);
+    position: relative;
+    z-index: 2;
+}
+
+.hero-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xl);
+    max-width: 900px;
+    width: 100%;
+}
+
+/* Badges */
+.hero-badges {
+    display: flex;
+    gap: var(--space-md);
+}
+
+/* Title - Single line, smaller */
+.hero-title {
+    text-align: center;
+    font-size: clamp(2rem, 6vw, 4rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin: 0;
+}
+
+.hero-title-text {
+    display: inline;
+}
+
+.hero-title-text em {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Subtitle */
+.hero-subtitle-container {
+    height: 3rem;
+    min-height: 3rem;
+    max-height: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.hero-subtitle {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    text-align: center;
+    max-width: 500px;
+    white-space: nowrap;
+}
+
+.use-case-text {
+    animation: fadeSlideIn 0.6s ease-out forwards;
+    background: linear-gradient(135deg, var(--accent-cyan, #00d4ff) 0%, var(--accent-purple, #a855f7) 50%, var(--accent-pink, #ec4899) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+}
+
+@keyframes fadeSlideIn {
+    0% {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Waitlist Form Styles */
+.hero-waitlist-container {
+    width: 100%;
+    max-width: 500px;
+    margin-top: var(--space-xl);
+    padding: var(--space-md);
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border: 1px rgba(255, 255, 255, 0.1) solid;
+    border-radius: var(--radius-2xl, 32px);
+    animation: slideUp 0.8s ease-out;
+}
+
+.waitlist-form {
+    width: 100%;
+}
+
+.input-group {
+    display: flex;
+    gap: var(--space-sm);
+    background: rgba(0, 0, 0, 0.2);
+    padding: var(--space-xs);
+    border-radius: var(--radius-full, 999px);
+    border: 1px rgba(255, 255, 255, 0.05) solid;
+    transition: border-color 0.3s ease;
+}
+
+.input-group:focus-within {
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.waitlist-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: var(--space-sm) var(--space-lg);
+    color: var(--text-primary);
+    font-size: 1rem;
+    outline: none;
+}
+
+.waitlist-input::placeholder {
+    color: var(--text-tertiary, rgba(255, 255, 255, 0.4));
+}
+
+.waitlist-submit {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-sm) var(--space-xl);
+    background: var(--text-primary);
+    color: var(--bg-primary);
+    border: none;
+    border-radius: var(--radius-full, 999px);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.waitlist-submit:hover:not(:disabled) {
+    transform: scale(1.02);
+    background: #fff;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+.waitlist-submit:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.success-state {
+    text-align: center;
+    padding: var(--space-lg);
+    animation: fadeIn 0.5s ease-out;
+}
+
+.success-message {
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--accent-cyan);
+    margin-bottom: var(--space-md);
+}
+
+.reset-btn {
+    background: transparent;
+    border: 1px rgba(255, 255, 255, 0.2) solid;
+    color: var(--text-secondary);
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+}
+
+.reset-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-primary);
+}
+
+.error-message {
+    color: #ff4b4b;
+    font-size: 0.875rem;
+    margin-top: var(--space-sm);
+    text-align: center;
+}
+
+.cta-arrow {
+    transition: transform 0.3s ease;
+}
+
+.waitlist-submit:hover .cta-arrow {
+    transform: translateX(3px);
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero {
+        padding: calc(var(--space-4xl) + 60px) var(--space-md) var(--space-2xl);
+    }
+
+    .hero-title {
+        font-size: clamp(1.5rem, 8vw, 2.5rem);
+    }
+
+    .hero-subtitle {
+        font-size: 0.875rem;
+    }
+
+    .hero-video-container {
+        max-width: 100%;
+    }
+}
